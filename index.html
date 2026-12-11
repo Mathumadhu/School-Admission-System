@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alcott Admissions Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="brand-mark">A</span>
+      <span><b>ALCOTT</b><small>ADMISSIONS PORTAL</small></span>
+    </a>
+    <nav>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#applications">Applications</a>
+      <a href="#merit">Merit List</a>
+    </nav>
+    <div class="header-actions">
+      <button id="themeBtn" class="icon-btn" aria-label="Toggle dark mode">☾</button>
+      <button id="loginBtn" class="btn btn-outline">Login / Register</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <span class="eyebrow">ADMISSIONS • 2026–27</span>
+        <h1>Your next chapter<br><em>starts here.</em></h1>
+        <p>Apply, upload your documents, and track your admission journey in one simple place.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="applyNow">Start an application ↗</button>
+          <a class="text-link" href="#applications">View applications →</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-icon">✦</div>
+        <p class="muted">APPLICATION OVERVIEW</p>
+        <div class="hero-number" id="totalApps">0</div>
+        <span>Applications received</span>
+        <div class="progress">
+          <i id="progressBar"></i>
+        </div>
+        <small id="progressText">Your portal is ready</small>
+      </div>
+    </section>
+
+    <section id="dashboard" class="stats-grid">
+      <article class="stat">
+        <span class="stat-icon purple">▤</span>
+        <span class="muted">Total applicants</span>
+        <strong id="statApplicants">0</strong>
+        <small>Registered students</small>
+      </article>
+      <article class="stat">
+        <span class="stat-icon green">✓</span>
+        <span class="muted">Shortlisted</span>
+        <strong id="statShort">0</strong>
+        <small>Ready for next step</small>
+      </article>
+      <article class="stat">
+        <span class="stat-icon orange">◷</span>
+        <span class="muted">Under review</span>
+        <strong id="statReview">0</strong>
+        <small>Awaiting decision</small>
+      </article>
+      <article class="stat">
+        <span class="stat-icon blue">✧</span>
+        <span class="muted">Admitted</span>
+        <strong id="statAdmitted">0</strong>
+        <small>Confirmed admissions</small>
+      </article>
+    </section>
+
+    <section id="applications" class="section-head">
+      <div>
+        <span class="eyebrow">MANAGE YOUR JOURNEY</span>
+        <h2>Admission workspace</h2>
+      </div>
+      <button class="btn btn-primary" id="newApp">＋ New application</button>
+    </section>
+    <section class="workspace">
+      <div class="panel filters-panel">
+        <h3>Applications <span class="pill" id="appCount">0</span></h3>
+        <div class="filter-row">
+          <input id="searchInput" placeholder="Search name, email or course…" aria-label="Search applications" />
+        </div>
+        <div class="filter-row">
+          <select id="statusFilter">
+            <option value="All">All statuses</option>
+            <option>Submitted</option>
+            <option>Under Review</option>
+            <option>Shortlisted</option>
+            <option>Merit List</option>
+            <option>Admitted</option>
+            <option>Rejected</option>
+          </select>
+        </div>
+        <div id="applicationList" class="application-list"></div>
+        <p class="empty" id="emptyState">No applications yet. Create your first application.</p>
+      </div>
+      <div class="panel detail-panel" id="detailPanel">
+        <div class="detail-placeholder">
+          <div class="placeholder-icon">▤</div>
+          <h3>Select an application</h3>
+          <p>Choose an applicant from the list to see details, documents and review actions.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lower-grid">
+      <article class="panel">
+        <div class="section-title">
+          <span class="stat-icon purple">▣</span>
+          <div>
+            <h3>Available courses</h3>
+            <p class="muted">Choose the category that suits you.</p>
+          </div>
+        </div>
+        <div class="course-grid">
+          <div><b>Classes 1–10</b><p>CBSE · ICSE · State Board</p></div>
+          <div><b>11th Science</b><p>Higher secondary</p></div>
+          <div><b>11th Commerce</b><p>Higher secondary</p></div>
+          <div><b>11th Arts</b><p>Higher secondary</p></div>
+        </div>
+      </article>
+      <article class="panel">
+        <div class="section-title">
+          <span class="stat-icon green">✓</span>
+          <div>
+            <h3>Required documents</h3>
+            <p class="muted">Keep these ready for submission.</p>
+          </div>
+        </div>
+        <ul class="doc-list">
+          <li>Passport-size photo</li>
+          <li>Birth certificate</li>
+          <li>Previous marksheet</li>
+          <li>Transfer certificate</li>
+          <li>Identity proof</li>
+          <li>Parent's ID proof</li>
+        </ul>
+        <p class="note">Uploads in this demo are simulated. No files are sent to a server.</p>
+      </article>
+    </section>
+
+    <section class="panel merit-panel" id="merit">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">PERFORMANCE</span>
+          <h2>Merit list</h2>
+        </div>
+        <button class="btn btn-outline" id="exportBtn">Export CSV ↓</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Applicant</th>
+              <th>Course</th>
+              <th>Score</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="meritRows"></tbody>
+        </table>
+      </div>
+      <p class="muted small">Merit ranking is calculated from entered academic and entrance scores.</p>
+    </section>
+    <section class="footnote">
+      <span>Alcott Admissions Portal</span>
+      <span>Frontend demonstration · Data saved in this browser</span>
+    </section>
+  </main>
+
+  <dialog id="applicationDialog">
+    <form id="applicationForm" method="dialog">
+      <div class="dialog-head">
+        <div>
+          <span class="eyebrow">NEW APPLICATION</span>
+          <h2>Student registration</h2>
+        </div>
+        <button type="button" class="close-btn" id="closeDialog">×</button>
+      </div>
+      <div class="step-label">STEP 1 OF 2 · STUDENT DETAILS</div>
+      <div class="form-grid">
+        <label>Full name<input required name="name" placeholder="Student full name" /></label>
+        <label>Email address<input required type="email" name="email" placeholder="name@example.com" /></label>
+        <label>Phone number<input required name="phone" inputmode="tel" placeholder="Phone number" /></label>
+        <label>Date of birth<input required type="date" name="dob" /></label>
+        <label>Gender<select name="gender" required>
+          <option value="">Choose</option>
+          <option>Female</option>
+          <option>Male</option>
+          <option>Other</option>
+        </select></label>
+        <label>Course / category<select name="course" required>
+          <option value="">Choose course</option>
+          <option>Class 1–10 (CBSE)</option>
+          <option>Class 1–10 (ICSE)</option>
+          <option>Class 1–10 (State Board)</option>
+          <option>11th Science</option>
+          <option>11th Commerce</option>
+          <option>11th Arts</option>
+        </select></label>
+        <label class="full">Address<textarea required name="address" rows="2" placeholder="Current address"></textarea></label>
+        <label>Parent / guardian name<input required name="parentName" /></label>
+        <label>Parent / guardian phone<input required name="parentPhone" inputmode="tel" /></label>
+      </div>
+      <div class="step-label">STEP 2 OF 2 · ACADEMIC DETAILS</div>
+      <div class="form-grid">
+        <label>Previous academic score (%)
+          <input required name="academic" type="number" min="0" max="100" step="0.1" value="0" />
+        </label>
+        <label>Entrance exam score<input name="entrance" type="number" min="0" max="100" step="0.1" value="0" /></label>
+        <label class="full">Documents (simulated)
+          <div class="upload-box"><input type="file" id="docFiles" multiple accept=".pdf,.jpg,.jpeg,.png" />
+          <small>Choose files locally; filenames are recorded only for this demo.</small>
+          </div>
+        </label>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-outline" id="cancelDialog">Cancel</button>
+        <button type="submit" class="btn btn-primary">Submit application →</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="loginDialog">
+    <form id="loginForm" method="dialog">
+      <div class="dialog-head">
+        <h2>Demo login</h2>
+        <button type="button" class="close-btn" id="closeLogin">×</button>
+      </div>
+      <p class="muted">This is a simulated sign-in for the frontend demo.</p>
+      <label>Email<input type="email" required placeholder="you@example.com" /></label>
+      <label>Password<input type="password" required minlength="4" placeholder="Any 4+ characters" /></label>
+      <button class="btn btn-primary full-btn" type="submit">Continue</button>
+      <p class="note">No credentials are transmitted or verified.</p>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
